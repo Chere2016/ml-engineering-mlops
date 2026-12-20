@@ -59,10 +59,34 @@ The total bill was missing for 11 customers. They had just joined and had paid n
 
 ## The four models in simple words
 
-- **Baseline:** always says "stays". It learns nothing, and a useful model must beat it.
-- **Logistic regression:** gives every column a weight, adds them up, and turns the sum into a chance between 0 and 1.
-- **Random forest:** 300 decision trees, each built on a random part of the data. Their answers are averaged.
-- **Gradient boosting (XGBoost):** trees built one after the other. Each new tree corrects the mistakes of the ones before.
+The pictures follow **one real customer** through each trained model: 2 months with the company, a month-to-month contract and fibre internet. This customer did leave. Here a model says "leaves" when the chance is 50% or more.
+
+**Baseline:** always says "stays". It learns nothing, and a useful model must beat it.
+
+![The baseline gives every customer the same answer](images/model1_baseline.png)
+
+**Logistic regression:** gives every column a weight, adds them up, and turns the sum into a chance between 0 and 1. It is fast and easy to explain, but it can miss complicated patterns.
+
+![Logistic regression adds points and turns them into a chance](images/model2_logistic_regression.png)
+
+The last two models are built from **decision trees**. A tree asks yes/no questions until it reaches an answer. This is a small example tree that I trained on the same data.
+
+![One small decision tree with two questions](images/decision_tree.png)
+
+**Random forest:** 300 deep trees, each built on a random part of the data. Their votes are averaged. The trees are independent of each other.
+
+![Random forest: 300 trees vote](images/model3_random_forest.png)
+
+**Gradient boosting (XGBoost):** small trees built one after the other. Each new tree corrects the mistakes of the ones before. It often works best on tables, but it needs tuning.
+
+![Gradient boosting: each tree corrects the ones before](images/model4_gradient_boosting.png)
+
+| Model | How it decides | Chance for this customer |
+|---|---|---|
+| Baseline | always the same answer | 0% |
+| Logistic regression | adds points | 72% |
+| Random forest | independent trees vote | 79% |
+| Gradient boosting, tuned | each tree corrects the ones before | 67% |
 
 **Tuning** means trying different settings, such as the number and depth of the trees. I tried 40 random combinations for gradient boosting.
 
