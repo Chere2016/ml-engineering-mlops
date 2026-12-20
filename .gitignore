@@ -16,3 +16,8 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 dist/
+
+# experiment records and saved models from MLflow, the notebook makes them again
+mlflow.db
+mlartifacts/
+mlruns/

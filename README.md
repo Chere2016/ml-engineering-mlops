@@ -6,6 +6,7 @@ The second track of my path to becoming a machine learning, computer vision and 
 |---|---|---|
 | [01. Churn model evaluation](01-churn-model-evaluation) | Comparing models with the right metric and choosing a threshold from the cost of mistakes | Finds 86% of the customers who leave and halves the cost per customer, under stated cost assumptions |
 | [02. Leak-free pipeline](02-leak-free-pipeline) | One pipeline from raw rows to predictions, data leakage on purpose, and SHAP explanations | A leak promised 0.96 and delivered 0.49; the fixed pipeline promised 0.67 and delivered 0.64 |
+| [03. Experiment tracking](03-experiment-tracking-mlflow) | Logging, comparing and registering models with MLflow | 12 tracked runs; a separate script loads the best model by its name |
 
 ![Precision-recall curve and cost for each threshold](01-churn-model-evaluation/outputs/chart2_threshold.png)
 
@@ -15,4 +16,4 @@ Each lab folder runs on its own. You need [uv](https://docs.astral.sh/uv/getting
 
 ## Tools
 
-Python, pandas, scikit-learn, XGBoost, SHAP, matplotlib and uv.
+Python, pandas, scikit-learn, XGBoost, SHAP, MLflow, matplotlib and uv.

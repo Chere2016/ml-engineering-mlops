@@ -1,0 +1,25 @@
+# basic facts about the project
+[project]
+name = "experiment-tracking-mlflow"
+version = "0.1.0"
+description = "Every churn model run logged with MLflow, and the best one loaded by name from the model registry"
+readme = "README.md"
+requires-python = ">=3.12"
+# packages the code needs
+dependencies = [
+    "mlflow>=3.5",
+    "pandas>=2.2",
+    "scikit-learn>=1.10",
+    "xgboost-cpu>=3.0",
+]
+
+# packages needed only to work on the code
+[dependency-groups]
+dev = ["ipykernel", "ipywidgets", "nbconvert", "ruff>=0.14"]
+
+# this is a notebook project, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
