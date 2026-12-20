@@ -1,0 +1,26 @@
+# basic facts about the project
+[project]
+name = "churn-model-evaluation"
+version = "0.1.0"
+description = "Four models that predict which telecom customers leave, compared with the right metrics and a business cost"
+readme = "README.md"
+requires-python = ">=3.12"
+# packages the notebook needs
+dependencies = [
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.6",
+    "xgboost-cpu>=3.0",
+]
+
+# packages needed only to work on the code
+[dependency-groups]
+dev = ["ipykernel", "nbconvert", "ruff>=0.14"]
+
+# this is a notebook project, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
