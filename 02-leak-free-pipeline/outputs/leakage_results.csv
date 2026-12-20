@@ -1,0 +1,4 @@
+version,promised by cross-validation,"real, on new customers"
+No profile,0.667,0.642
+"Profile, with leak",0.963,0.493
+"Profile, fixed",0.668,0.639
