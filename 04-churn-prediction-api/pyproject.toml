@@ -1,0 +1,33 @@
+# basic facts about the project
+[project]
+name = "churn-prediction-api"
+version = "0.1.0"
+description = "A web API that serves the champion churn model from the MLflow registry"
+readme = "README.md"
+requires-python = ">=3.12"
+# packages the API needs
+dependencies = [
+    "fastapi>=0.115",
+    "mlflow>=3.5",
+    "pandas>=2.2",
+    "pydantic>=2.9",
+    "scikit-learn>=1.10",
+    "uvicorn[standard]>=0.32",
+    "xgboost-cpu>=3.0",
+]
+
+# packages needed only to work on the code
+[dependency-groups]
+dev = ["httpx2", "locust>=2.32", "matplotlib>=3.9", "pytest>=8.3", "ruff>=0.14"]
+
+# this is an app, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+
+# pytest finds the app package from the project folder
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

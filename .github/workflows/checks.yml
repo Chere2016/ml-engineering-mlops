@@ -1,0 +1,32 @@
+# name shown in the Actions tab
+name: checks
+
+# run on every push to any branch
+on: push
+
+# the workflow only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  # checks for the lab that has an API with tests
+  churn-prediction-api:
+    # a fresh Linux machine from GitHub
+    runs-on: ubuntu-latest
+    # run every command inside the lab folder
+    defaults:
+      run:
+        working-directory: 04-churn-prediction-api
+    steps:
+      # download the code of this repo
+      - uses: actions/checkout@v7
+      # install uv
+      - uses: astral-sh/setup-uv@v10.4.2
+      # install the exact package versions from uv.lock
+      - run: uv sync --locked
+      # look for errors and bad habits in the code
+      - run: uv run ruff check .
+      # check that the code is formatted
+      - run: uv run ruff format --check .
+      # run the tests
+      - run: uv run pytest

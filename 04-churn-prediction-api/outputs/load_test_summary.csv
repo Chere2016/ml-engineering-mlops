@@ -1,0 +1,5 @@
+setup,requests,failures,requests per second,median ms,p95 ms
+"1 user, 1 worker",139,0,3.1,28,34
+"50 users, 1 worker",1082,0,24.3,1600,2400
+"50 users, 4 workers",3736,0,83.5,270,560
+"50 users, 8 workers",5668,0,126.6,49,240
