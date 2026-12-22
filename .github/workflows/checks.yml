@@ -56,8 +56,9 @@ jobs:
       # send the example customer; --fail makes the step fail on any error code
       - run: |
           curl --fail -s -X POST localhost:8000/predict -H "Content-Type: application/json" -d @examples/customer.json
-      # the image should stay under 500 MB
+      # the image should stay under 500 MB; count the files inside it, because GitHub's
+      # Docker reports the compressed size, which would hide a too-big image
       - run: |
-          size=$(docker image inspect churn-api --format '{{.Size}}')
+          size=$(docker run --rm churn-api du -sxb / 2>/dev/null | tail -1 | cut -f1)
           echo "image size: $((size / 1000000)) MB"
           test "$size" -lt 500000000
