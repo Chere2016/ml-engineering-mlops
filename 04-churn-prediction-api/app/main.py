@@ -1,4 +1,95 @@
-"""The web API: /health and /predict."""
+"""The web API: /health and /predict.
+
+WHAT THIS FILE DOES
+-------------------
+This is the API itself, the "waiter". It does three things:
+
+    1. loads the model once, when the server starts (using model.py)
+    2. answers GET /health    "are you ready?"
+    3. answers POST /predict  "here is a customer, will they leave?"
+
+HOW IT IS STARTED
+-----------------
+    uv run uvicorn app.main:app --port 8000
+
+uvicorn is the server program. It waits for messages at port 8000.
+"app.main:app" means: the folder app, the file main.py, the variable called app
+(the last line of this file).
+
+The two libraries share the work:
+    uvicorn   the network part: receives the messages and sends the answers back
+    FastAPI   our part: which function answers which address, and checking the data
+
+THE TIMELINE
+------------
+    server starts      -> lifespan() runs -> load_champion() -> model kept in app.state.loaded
+    order at /predict  -> FastAPI checks it with Customer -> predict() runs -> answer sent
+    Ctrl+C             -> server stops, the model is gone from memory
+
+KEY WORDS IN THIS FILE
+----------------------
+@app.get("/health") and @app.post("/predict")
+    A line starting with @ is a decorator. Here it connects a web address to the
+    function below it. GET means "I only ask". POST means "I'm sending you data".
+    FastAPI also adds a row for each one to the /docs page.
+
+response_model=Prediction
+    The answer must have the shape of Prediction from schemas.py.
+
+customer: Customer
+    FastAPI reads the JSON the caller sent, checks it with Customer and hands us a ready
+    Customer object. If the JSON is wrong, predict() never runs: the caller gets error 422.
+
+request: Request
+    The incoming message. We only use it to reach request.app.state.loaded,
+    the model we stored at start-up.
+
+app.state
+    A place on the app to keep things between requests. We keep the model there.
+
+HTTPException(status_code=503, ...)
+    Sends an error answer. Status codes are numbers that say how it went:
+    200 = OK, 422 = your data is wrong, 503 = I can't answer right now (no model).
+
+lifespan, @asynccontextmanager and yield
+    Code before yield runs when the server starts. The server runs during yield.
+    Code after yield would run when the server stops. FastAPI asks for this shape;
+    async is a Python keyword for functions that can wait. You can use it as a pattern.
+
+WHY create_app() IS A FUNCTION
+------------------------------
+The tests (tests/conftest.py) build the app with a fake model:
+
+    create_app(loader=fake_loader)
+
+so they run in about a second, without MLflow or the real model. The real server uses
+the default loader, load_champion. Passing in the part you need, instead of fixing it
+inside, is called dependency injection.
+
+THE STEPS INSIDE predict()
+--------------------------
+    customer.model_dump()        Customer object -> plain dict {"tenure": 2, ...}
+    pd.DataFrame([...])          dict -> table with one row, the same columns as the CSV
+    predict_proba(row)           -> [[0.7166, 0.2834]]  (chance of staying, chance of leaving)
+    [0, 1]                       row 0, column 1 -> 0.2834
+    float(...)                   numpy number -> normal Python number that JSON can send
+    round(..., 4)                keep 4 decimals
+    probability >= THRESHOLD     0.2834 >= 0.19 -> True -> send an offer
+
+WHY THE TEXT UNDER health() AND predict() IS SHORT
+--------------------------------------------------
+FastAPI shows that text on the /docs page ("Chance of leaving for one customer...").
+It is written for the people who call the API. The explanation for you lives here.
+
+COMMON MISTAKES
+---------------
+- Loading the model inside predict(): it would load again for every customer.
+- Forgetting [0, 1]: predict_proba gives a table, not one number.
+- Using predict() instead of predict_proba(): predict() uses 0.5, not our 0.19.
+- Sending a numpy number back: we convert it with float() first.
+- If loading fails, the server still starts and /health answers 503. That is on purpose:
+  you can see the problem, instead of a server that refuses to start.
+"""
 
 # logging writes messages to the terminal
 import logging
