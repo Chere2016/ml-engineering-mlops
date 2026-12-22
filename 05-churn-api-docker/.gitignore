@@ -1,0 +1,2 @@
+# the exported model is rebuilt with export_model.py and never goes into git
+model/

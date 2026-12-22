@@ -1,0 +1,38 @@
+# basic facts about the project
+[project]
+name = "churn-api-docker"
+version = "0.1.0"
+description = "The churn prediction API packed in a Docker image, with the champion model inside"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# packages the API needs to run, and nothing more, so the image stays small
+dependencies = [
+    # reads the saved model file
+    "cloudpickle>=3.1",
+    "fastapi>=0.115",
+    # these three must be the exact versions the model was trained with in lab 03
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+    "xgboost-cpu==3.4.1",
+    "pydantic>=2.9",
+    "uvicorn[standard]>=0.32",
+]
+
+# packages needed only around the API, never inside the final image
+[dependency-groups]
+# tests and code checks, also run inside the test image
+dev = ["httpx2", "pytest>=8.3", "ruff>=0.14"]
+# MLflow, only to copy the champion model out of the lab 03 registry
+export = ["mlflow==3.18.2"]
+
+# this is an app, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+
+# pytest finds the app package from the project folder
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

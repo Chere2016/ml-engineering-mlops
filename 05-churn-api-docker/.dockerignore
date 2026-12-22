@@ -1,0 +1,18 @@
+# files Docker never sends into the build, so the image stays small and private
+
+# the local environment and caches: the image makes its own
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# git history, documents, pictures and results are not needed to run the API
+.git/
+docs/
+images/
+outputs/
+*.md
+
+# secrets must never end up inside an image
+.env
+*.key

@@ -30,3 +30,33 @@ jobs:
       - run: uv run ruff format --check .
       # run the tests
       - run: uv run pytest
+
+  # the same API packed in Docker: test the image, then start it and call it
+  churn-api-docker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-churn-api-docker
+    steps:
+      # download the code of this repo
+      - uses: actions/checkout@v7
+      # build the test stage of the Dockerfile, then run ruff and pytest inside it
+      - run: docker build --target test -t churn-api-test .
+      - run: docker run --rm churn-api-test
+      # the real model is not in git, so write a stand-in model in the same format
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv run --no-dev python ci/make_demo_model.py
+      # build the runtime image, the one that would be deployed
+      - run: docker build --target runtime -t churn-api .
+      # start it in the background and wait until /health answers (at most 60 seconds)
+      - run: |
+          docker run -d --name api -p 8000:8000 churn-api
+          for i in $(seq 30); do curl -sf localhost:8000/health && exit 0; sleep 2; done
+          docker logs api; exit 1
+      # send the example customer; --fail makes the step fail on any error code
+      - run: curl --fail -s -X POST localhost:8000/predict -H "Content-Type: application/json" -d @examples/customer.json
+      # the image should stay under 500 MB
+      - run: |
+          size=$(docker image inspect churn-api --format '{{.Size}}')
+          echo "image size: $((size / 1000000)) MB"
+          test "$size" -lt 500000000

@@ -1,0 +1,47 @@
+# Two boxes started with one command (from this folder):
+#
+#   export LAB3_DIR=$(realpath ../03-experiment-tracking-mlflow)
+#   docker compose up --build
+#
+#   api      the churn API from our Dockerfile         -> http://127.0.0.1:8000/docs
+#   mlflow   the MLflow screen with lab 03's records    -> http://127.0.0.1:5001
+#
+# The API answers with a model version and a run id. In the MLflow screen next to it you can
+# look up that run: how it was trained, its settings and its scores.
+# Stop both with Ctrl+C, then remove them with:  docker compose down
+
+services:
+  # ---------- the API ----------
+  api:
+    # build the image from the Dockerfile in this folder, only up to the runtime stage
+    build:
+      context: .
+      target: runtime
+    # the name of the image that is built
+    image: churn-api
+    # laptop port 8000 -> container port 8000; another laptop port with API_PORT=8080
+    ports:
+      - "${API_PORT:-8000}:8000"
+    # settings passed into the container; change the threshold here without rebuilding
+    environment:
+      CHURN_THRESHOLD: "0.19"
+    # start it again if it crashes, unless you stopped it yourself
+    restart: unless-stopped
+
+  # ---------- the MLflow screen ----------
+  mlflow:
+    # the official MLflow image, the same version that recorded lab 03
+    image: ghcr.io/mlflow/mlflow:v3.18.2
+    # start the MLflow server on all addresses inside the container, reading lab 03's records
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:///${LAB3_DIR:?set LAB3_DIR first, see the README}/mlflow.db
+      --allowed-hosts "localhost:*,127.0.0.1:*"
+    # laptop port 5001 -> container port 5000 (5000 is often taken by your own "mlflow ui")
+    ports:
+      - "5001:5000"
+    # show lab 03's folder inside the container at the same path it has on the laptop,
+    # because mlflow.db remembers the model files by their full path; read-only (ro)
+    volumes:
+      - "${LAB3_DIR:?set LAB3_DIR first, see the README}:${LAB3_DIR:?set LAB3_DIR first, see the README}:ro"
+    restart: unless-stopped
