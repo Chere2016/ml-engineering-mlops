@@ -1,0 +1,58 @@
+# The monitoring job of the drift lab: check for drift on a schedule, and retrain only after an alarm.
+#
+# In a company this job would read the API's real prediction log. GitHub's computer can't reach the
+# log on my laptop, so it rebuilds the simulation from the public data: the champion, a normal week
+# and a week after the change. Everything else is the same code that runs on my laptop.
+name: drift monitor
+
+on:
+  # every Monday at 06:00 UTC
+  schedule:
+    - cron: "0 6 * * 1"
+  # and on demand, with the "Run workflow" button in the Actions tab
+  workflow_dispatch:
+
+# the job only needs to read the code
+permissions:
+  contents: read
+
+jobs:
+  drift-check-and-retrain:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-churn-drift-monitoring
+    steps:
+      # download the code of this repo
+      - uses: actions/checkout@v7
+      # install uv
+      - uses: astral-sh/setup-uv@v10.4.2
+      # download the public data and make the training data, week 1 and week 2
+      - run: uv run --locked python prepare_data.py
+      # start this lab's registry; without lab 03 here, the champion is trained again in exactly the same way
+      - run: uv run --locked --group train python setup_registry.py
+      # a normal week must not raise the alarm; any failure stops the job
+      - name: drift check, normal week
+        working-directory: 06-churn-drift-monitoring/monitoring
+        run: uv run --locked python check_drift.py --csv ../data/week1.csv --name week1
+      # exit code 3 means drift was found; any other failure stops the job
+      - name: drift check, week after the change
+        id: drift
+        working-directory: 06-churn-drift-monitoring/monitoring
+        run: |
+          code=0
+          uv run --locked python check_drift.py --csv ../data/week2.csv --name week2 || code=$?
+          if [ "$code" -eq 3 ]; then echo "found=yes" >> "$GITHUB_OUTPUT"
+          elif [ "$code" -eq 0 ]; then echo "found=no" >> "$GITHUB_OUTPUT"
+          else exit "$code"; fi
+      # only after an alarm: retrain, compare with the champion, and promote only if the rule says so
+      - name: retrain and compare
+        if: steps.drift.outputs.found == 'yes'
+        run: uv run --locked --group train python retrain.py
+      # keep the reports and the decision for 30 days, downloadable from the run's page
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: drift-reports
+          path: 06-churn-drift-monitoring/outputs/
+          retention-days: 30

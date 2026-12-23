@@ -1,0 +1,142 @@
+{
+  "checked_at": "2026-12-23T01:54:36Z",
+  "reference_rows": 4225,
+  "current_rows": 1409,
+  "drifted_columns": [],
+  "alarm": false,
+  "columns": [
+    {
+      "column": "tenure",
+      "method": "Wasserstein distance (normed)",
+      "distance": 0.036,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "MonthlyCharges",
+      "method": "Wasserstein distance (normed)",
+      "distance": 0.029,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "TotalCharges",
+      "method": "Wasserstein distance (normed)",
+      "distance": 0.029,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "gender",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.01,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "SeniorCitizen",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.001,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "Partner",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.007,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "Dependents",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.002,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "PhoneService",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.012,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "MultipleLines",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.013,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "InternetService",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.016,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "OnlineSecurity",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.004,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "OnlineBackup",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.002,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "DeviceProtection",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.007,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "TechSupport",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.003,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "StreamingTV",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.01,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "StreamingMovies",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.007,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "Contract",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.015,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "PaperlessBilling",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.018,
+      "threshold": 0.1,
+      "drifted": false
+    },
+    {
+      "column": "PaymentMethod",
+      "method": "Jensen-Shannon distance",
+      "distance": 0.013,
+      "threshold": 0.1,
+      "drifted": false
+    }
+  ]
+}

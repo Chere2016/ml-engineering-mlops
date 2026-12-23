@@ -1,0 +1,26 @@
+{
+  "champion_version": 1,
+  "week2_pr_auc_champion_before_change": 0.6702,
+  "week2_pr_auc_champion_after_change": 0.6532,
+  "week2_pr_auc_champion": 0.6577,
+  "week2_pr_auc_candidate": 0.6665,
+  "mean_gain": 0.0089,
+  "rounds_won": 20,
+  "rounds": 25,
+  "week1_pr_auc_champion": 0.6504,
+  "week1_pr_auc_candidate": 0.6513,
+  "week2_real_share_of_leavers": 0.265,
+  "week2_average_chance_champion": 0.301,
+  "week2_average_chance_candidate": 0.277,
+  "week2_offers_champion": 764,
+  "week2_offers_candidate": 711,
+  "week2_cost_per_customer_champion": 70.5,
+  "week2_cost_per_customer_candidate": 68.2,
+  "checks": {
+    "higher PR-AUC on week 2 on average (+0.0089)": true,
+    "wins in at least 80% of rounds (80%)": true,
+    "week 1 not worse by more than 0.01 (+0.0009)": true
+  },
+  "promoted": true,
+  "candidate_version": 2
+}

@@ -62,3 +62,28 @@ jobs:
           size=$(docker run --rm churn-api du -sxb / 2>/dev/null | tail -1 | cut -f1)
           echo "image size: $((size / 1000000)) MB"
           test "$size" -lt 500000000
+
+  # the drift lab: the API with its prediction log, and the drift check in its own environment
+  churn-drift-monitoring:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 06-churn-drift-monitoring
+    steps:
+      # download the code of this repo
+      - uses: actions/checkout@v7
+      # install uv
+      - uses: astral-sh/setup-uv@v10.4.2
+      # the API, the retraining and their tests
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      # the drift check, in its own environment
+      - name: drift check tests
+        working-directory: 06-churn-drift-monitoring/monitoring
+        run: |
+          uv sync --locked
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pytest

@@ -1,0 +1,29 @@
+# the drift check runs in its own small environment: it only reads tables and never loads the model,
+# and Evidently doesn't work with pandas 3 yet, which the model needs
+[project]
+name = "churn-drift-check"
+version = "0.1.0"
+description = "Compares live customers with the training customers and fails when they drift"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # makes the drift report
+    "evidently==0.7.23",
+    # the newest pandas that Evidently works with
+    "pandas>=2.2,<3",
+]
+
+[dependency-groups]
+# tests and code checks
+dev = ["pytest>=8.3", "ruff>=0.14"]
+
+# this is a set of scripts, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+
+# pytest finds the scripts from this folder
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

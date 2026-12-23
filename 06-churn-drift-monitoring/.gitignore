@@ -1,0 +1,8 @@
+# rebuilt by the scripts, never stored in git
+# the exported model
+model/
+# the prediction log of the API
+logs/
+# this lab's own MLflow registry
+mlflow.db
+mlartifacts/

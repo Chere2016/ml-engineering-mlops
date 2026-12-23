@@ -1,0 +1,38 @@
+# basic facts about the project
+[project]
+name = "churn-drift-monitoring"
+version = "0.1.0"
+description = "Logging, drift reports and a retrain-and-compare gate for the churn API"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+# packages the API and the scripts around it need
+dependencies = [
+    # reads the saved model file
+    "cloudpickle>=3.1",
+    "fastapi>=0.115",
+    # these three must be the exact versions the model was trained with in lab 03
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+    "xgboost-cpu==3.4.1",
+    "pydantic>=2.9",
+    "uvicorn[standard]>=0.32",
+]
+
+# packages needed only for some tasks
+[dependency-groups]
+# tests and code checks
+dev = ["httpx2", "matplotlib>=3.9", "pytest>=8.3", "ruff>=0.14"]
+# MLflow, for the registry: copying the champion, retraining and promoting
+train = ["mlflow==3.18.2"]
+
+# this is an app, not an installable package
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+
+# pytest finds the app package from the project folder
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
